@@ -1,0 +1,8 @@
+# Dependensi Proyek SpamGuard — Bagian Data & EDA (Anggota 1)
+pandas==2.3.3
+numpy==2.4.4
+matplotlib==3.10.9
+seaborn==0.13.2
+ipykernel==7.2.0
+nbconvert==7.17.1
+nbformat==5.10.4

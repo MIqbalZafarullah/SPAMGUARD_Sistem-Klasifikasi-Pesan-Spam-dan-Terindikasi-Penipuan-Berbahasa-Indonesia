@@ -1,0 +1,33 @@
+{
+  "row_count_raw": 1143,
+  "row_count_processed": 1143,
+  "row_count_consistent": true,
+  "labels_exact_match": true,
+  "unmapped_label_names": 0,
+  "empty_teks_clean": 0,
+  "empty_teks_normalized": 0,
+  "mean_token_count_raw": 16.69,
+  "mean_token_count_clean": 16.16,
+  "negation_rows_raw": 186,
+  "negation_rows_retained_clean": 186,
+  "negation_retention_pct": 100.0,
+  "false_mb_to_mbak_count": 0,
+  "tok_url_preserved_rows": 263,
+  "tok_phone_preserved_rows": 171,
+  "tok_ussd_preserved_rows": 113,
+  "rows_with_digits_clean": 672,
+  "token_normalization_replacements": 2961,
+  "key_norm_audit": {
+    "raw_entries": 3720,
+    "sanitized_entries": 84,
+    "blocked_entries": 9,
+    "final_entries": 3741
+  },
+  "reference_comparison": {
+    "reference_empty_rows": 1,
+    "reference_false_mb_to_mbak": 23,
+    "reference_negation_rows_retained": 0,
+    "reference_negation_retention_pct": 0.0,
+    "reference_rows_with_digits": 0
+  }
+}
