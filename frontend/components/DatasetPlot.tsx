@@ -114,7 +114,7 @@ export default function DatasetPlot({ points, ranges, onSelect, view }: PlotProp
       <pointsMaterial vertexColors size={5} sizeAttenuation={false} transparent opacity={0.76} />
     </points>
     <AxisLabel text="0" position={[-0.18, -0.18, 0]} />
-    <AxisLabel text={`${ranges.characters} karakter`} position={[width - 0.1, -0.26, 0]} />
+    <AxisLabel text={`${ranges.characters} karakter`} position={[width - 0.1, -0.36, 0]} />
     <AxisLabel text={`${ranges.digits}% digit`} position={[0.1, height + 0.24, 0]} />
     {view === "space" && <AxisLabel text="4 jenis pola" position={[0.25, -0.26, depth + 0.15]} />}
   </Canvas>;

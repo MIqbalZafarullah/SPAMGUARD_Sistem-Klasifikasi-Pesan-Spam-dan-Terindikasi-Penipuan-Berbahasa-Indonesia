@@ -1,0 +1,82 @@
+/* 3D Dataset Explorer — Frameless & Smooth */
+.dataset-plot {
+  padding: 12px 0 0;
+}
+
+.plot-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 14px;
+  margin-block: 11px 4px;
+}
+
+.chart-options {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 3px;
+  border: 0;
+  border-radius: 9px;
+  background: rgba(18, 25, 22, 0.045);
+}
+
+.chart-options button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 560;
+  color: var(--muted);
+  border: 0;
+  border-radius: 7px;
+  padding: 5px 10px;
+  background: transparent;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+
+.chart-options button:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.chart-options button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 640;
+  box-shadow: 0 1px 3px rgba(18, 25, 22, 0.08);
+}
+
+.chart-options i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.plot-canvas {
+  position: relative;
+  height: clamp(270px, 44vw, 405px);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.plot-canvas:active {
+  cursor: grabbing;
+}
+
+.plot-note {
+  margin-top: 4px;
+  padding: 6px 0 0;
+  border: 0;
+  border-top: 1px solid rgba(18, 25, 22, 0.07);
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.77rem;
+}

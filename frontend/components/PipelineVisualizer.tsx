@@ -150,7 +150,7 @@ export function PipelineVisualizer({ rawText, pending, result }: Props) {
         </div>
 
         {/* SVG CONNECTOR 1 -> 2 */}
-        <svg className={`viz-connector${stage >= 2 ? " is-flowing" : ""}`} viewBox="0 0 48 150" aria-hidden="true">
+        <svg className={`viz-connector${stage >= 2 ? " is-flowing" : ""}`} viewBox="0 0 48 150" preserveAspectRatio="none" aria-hidden="true">
           <path className="viz-wire" d="M 0 75 C 22 75, 22 28, 48 28" />
           <path className="viz-wire" d="M 0 75 L 48 75" />
           <path className="viz-wire" d="M 0 75 C 22 75, 22 122, 48 122" />
@@ -225,7 +225,7 @@ export function PipelineVisualizer({ rawText, pending, result }: Props) {
         </div>
 
         {/* SVG CONNECTOR 2 -> 3 */}
-        <svg className={`viz-connector${stage >= 3 ? " is-flowing" : ""}`} viewBox="0 0 48 150" aria-hidden="true">
+        <svg className={`viz-connector${stage >= 3 ? " is-flowing" : ""}`} viewBox="0 0 48 150" preserveAspectRatio="none" aria-hidden="true">
           <path className="viz-wire" d="M 0 28 C 24 28, 24 34, 48 34" />
           <path className="viz-wire" d="M 0 28 C 24 28, 24 75, 48 75" />
           <path className="viz-wire" d="M 0 75 C 24 75, 24 34, 48 34" />
