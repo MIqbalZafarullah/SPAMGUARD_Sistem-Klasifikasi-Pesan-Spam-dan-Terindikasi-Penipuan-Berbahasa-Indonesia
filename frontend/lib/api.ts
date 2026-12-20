@@ -11,6 +11,21 @@ export type StructuralFeatures = {
   has_digit: boolean;
 };
 
+export type ClassScore = {
+  label: Label;
+  name: string;
+  score: number;
+};
+
+export type ExecutionTrace = {
+  tokens: string[];
+  word_active_count: number;
+  char_active_count: number;
+  word_cells: number[];
+  char_cells: number[];
+  class_scores: ClassScore[];
+};
+
 export type Prediction = {
   label: Label;
   display_label: string;
@@ -24,6 +39,7 @@ export type Prediction = {
       contribution: number;
     }[];
   } | null;
+  trace?: ExecutionTrace | null;
   recommendation: string;
   disclaimer: string;
 };

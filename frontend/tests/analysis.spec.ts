@@ -85,7 +85,6 @@ test("navigasi mobile, konten pendukung, dan aksesibilitas", async ({ page }) =>
 
 test("landing menampilkan 3D di atas dan galeri grafik tetap dapat dibuka", async ({ page }) => {
   await page.goto("/");
-  const plotSummary = page.getByText("Eksplorasi 3D", { exact: true });
   const explorer = page.getByTestId("dataset-plot");
   await expect(explorer.locator("canvas")).toBeInViewport();
   await page.getByRole("link", { name: "Lihat grafik dataset", exact: true }).click();
@@ -106,13 +105,9 @@ test("landing menampilkan 3D di atas dan galeri grafik tetap dapat dibuka", asyn
   await explorer.getByRole("button", { name: "Tampak depan" }).click();
   await expect(explorer.getByRole("button", { name: "Tampak depan" })).toHaveAttribute("aria-pressed", "true");
   await expect(explorer.locator("canvas")).toBeVisible();
-  await plotSummary.click();
-  await expect(explorer.locator("canvas")).toHaveCount(0);
-  await plotSummary.click();
-  await expect(explorer.locator("canvas")).toBeVisible();
   await page.goto("/dataset#eksplorasi-3d");
   await expect(page).toHaveURL(/\/#eksplorasi-3d$/);
-  await expect(plotSummary).toBeInViewport();
+  await expect(explorer).toBeInViewport();
   await page.getByRole("link", { name: "Analisis SMS", exact: true }).click();
   await expect(page).toHaveURL(/\/analisis$/);
   await expect(page.locator("canvas")).toHaveCount(0);

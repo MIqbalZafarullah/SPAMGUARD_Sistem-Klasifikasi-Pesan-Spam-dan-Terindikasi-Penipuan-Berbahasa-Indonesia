@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, LayoutGrid } from "lucide-react";
 import { ResearchFigure, ResearchSection } from "@/components/ResearchSection";
 import { percent, type getDataset } from "@/lib/experiment";
 import { formatNumber, smsColors } from "@/lib/dataset-space";
@@ -22,10 +22,18 @@ export function DatasetSection({ dataset }: { dataset: Awaited<ReturnType<typeof
     };
   });
 
-  return <ResearchSection id="dataset" title="Dataset SMS"
-    intro={formatNumber(totalRows) + " SMS berbahasa Indonesia. Setelah deduplikasi, " + formatNumber(modeledRows) + " SMS dipakai untuk pemodelan."}>
+  return <ResearchSection
+    id="dataset"
+    eyebrow="01 / Korpus & Eksplorasi"
+    title="Dataset SMS"
+    intro={formatNumber(totalRows) + " SMS berbahasa Indonesia. Setelah deduplikasi, " + formatNumber(modeledRows) + " SMS dipakai untuk pemodelan."}
+  >
     <details className="dataset-details" open>
-      <summary>Grafik eksplorasi lengkap <ChevronDown size={16} aria-hidden="true" /></summary>
+      <summary>
+        <LayoutGrid size={17} aria-hidden="true" />
+        Grafik eksplorasi lengkap
+        <ChevronDown size={16} aria-hidden="true" />
+      </summary>
       <div className="research-columns figure-grid">
         <ResearchFigure name="02_distribusi_panjang_pesan.png" alt="Distribusi jumlah kata dan karakter menurut kategori SMS." caption="Panjang pesan per kelas." />
         <ResearchFigure name="05_karakteristik_pola_pesan.png" alt="Proporsi pesan dengan pola seperti tautan, nomor telepon, dan nominal." caption="Karakteristik pola pesan per kelas." />
@@ -40,17 +48,32 @@ export function DatasetSection({ dataset }: { dataset: Awaited<ReturnType<typeof
       <div className="research-columns dataset-summary">
         <ul className="dataset-bars" aria-label="Distribusi kelas">{counts.map(({ label, count }, index) => (
           <li key={label}>
-            <div><span>{label}</span><strong>{count} SMS · {percent(count / totalRows)}</strong></div>
-            <div className="bar-track" aria-hidden="true"><i style={{ width: (100 * count / totalRows) + "%", background: smsColors[index] }} /></div>
+            <div>
+              <span className="bar-label">
+                <span className="bar-dot" style={{ background: smsColors[index] }} aria-hidden="true" />
+                {label}
+              </span>
+              <strong>{count} SMS · {percent(count / totalRows)}</strong>
+            </div>
+            <div className="bar-track" aria-hidden="true">
+              <i style={{ width: (100 * count / totalRows) + "%", background: smsColors[index] }} />
+            </div>
           </li>
         ))}</ul>
-        <div className="table-scroll"><table className="data-table">
-          <thead><tr><th>Kelas</th><th>Median panjang</th><th>Median digit</th><th>SMS dengan pola</th></tr></thead>
+        <div className="table-scroll" tabIndex={0} role="region" aria-label="Ringkasan statistik per kelas"><table className="data-table">
+          <thead>
+            <tr>
+              <th>Kelas</th>
+              <th className="num-col">Median panjang</th>
+              <th className="num-col">Median digit</th>
+              <th className="num-col">SMS dengan pola</th>
+            </tr>
+          </thead>
           <tbody>{summary.map((group) => <tr key={group.label}>
             <th scope="row">{group.label}</th>
-            <td>{formatNumber(group.medianLength)} karakter</td>
-            <td>{formatNumber(group.medianDigits)}%</td>
-            <td>{formatNumber(group.withSignals)} / {formatNumber(group.count)}</td>
+            <td className="num-col">{formatNumber(group.medianLength)} karakter</td>
+            <td className="num-col">{formatNumber(group.medianDigits)}%</td>
+            <td className="num-col">{formatNumber(group.withSignals)} / {formatNumber(group.count)}</td>
           </tr>)}</tbody>
         </table></div>
       </div>
