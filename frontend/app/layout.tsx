@@ -11,12 +11,21 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="id">
+  return <html lang="id" data-scroll-behavior="smooth">
     <body>
       <a className="skip" href="#main">Lewati ke konten</a>
       <Nav />
       <main id="main" tabIndex={-1}>{children}</main>
-      <footer className="wrap footer"><span>Proyek Akhir Machine Learning</span><Link href="/#tentang" prefetch={false}>Tentang &amp; privasi</Link></footer>
+      <footer className="site-footer">
+        <div className="wrap footer">
+          <div className="footer-meta">
+            <span>SpamGuard · Proyek Akhir Machine Learning</span>
+            <span className="footer-sep" aria-hidden="true">/</span>
+            <span>Klasifikasi SMS Berbahasa Indonesia</span>
+          </div>
+          <Link href="/#tentang" prefetch={false}>Tentang &amp; privasi</Link>
+        </div>
+      </footer>
     </body>
   </html>;
 }

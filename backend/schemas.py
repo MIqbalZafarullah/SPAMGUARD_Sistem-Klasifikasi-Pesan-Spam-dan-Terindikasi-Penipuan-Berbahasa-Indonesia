@@ -39,12 +39,28 @@ class ModelExplanation(BaseModel):
     contributions: list[Contribution]
 
 
+class ClassScore(BaseModel):
+    label: Literal[0, 1, 2]
+    name: str
+    score: float
+
+
+class ExecutionTrace(BaseModel):
+    tokens: list[str]
+    word_active_count: int
+    char_active_count: int
+    word_cells: list[float]
+    char_cells: list[float]
+    class_scores: list[ClassScore]
+
+
 class PredictionResponse(BaseModel):
     label: Literal[0, 1, 2]
     display_label: str
     model_name: str
     structural_features: StructuralFeatures
     explanation: ModelExplanation | None
+    trace: ExecutionTrace | None = None
     recommendation: str
     disclaimer: str
 

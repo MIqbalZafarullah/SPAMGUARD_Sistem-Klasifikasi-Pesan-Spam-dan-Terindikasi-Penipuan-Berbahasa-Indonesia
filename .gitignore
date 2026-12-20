@@ -14,3 +14,5 @@ __pycache__/
 /.spamguard-local/
 /Jalankan-SpamGuard.cmd
 /scripts/spamguard-local.mjs
+
+/Jalankan-SpamGuard-Dev.cmd
