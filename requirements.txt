@@ -1,11 +1,7 @@
-# Dependensi Proyek SpamGuard — Bagian Data & EDA (Anggota 1)
-pandas==2.3.3
-numpy==2.4.4
+# Dependensi Proyek SpamGuard — Base Inference + Data & EDA
+-r backend/requirements.txt
 matplotlib==3.10.9
 seaborn==0.13.2
 ipykernel==7.2.0
 nbconvert==7.17.1
 nbformat==5.10.4
-scikit-learn==1.8.0
-scipy==1.16.3
-joblib==1.5.3
