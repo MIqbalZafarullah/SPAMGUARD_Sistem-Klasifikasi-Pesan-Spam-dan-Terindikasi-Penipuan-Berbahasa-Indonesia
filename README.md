@@ -79,3 +79,37 @@ Dataset berisi tepat **1.143 baris** (konsisten 1:1 dengan `dataset_sms_spam_v1.
 - `has_anonym_nama`, `is_exact_duplicate`: Penanda audit artefak anonimisasi (`nama1`, dll. — hanya ada di kelas Normal) dan duplikat baris persis (untuk mencegah *train-test leakage* pada tahap split Anggota 2).
 
 Untuk detail lengkap temuan EDA, anomali dataset, dan rekomendasi teknis pemodelan, lihat [`outputs/reports/hasil_eda.md`](outputs/reports/hasil_eda.md).
+
+---
+
+## Eksperimen Pemodelan
+
+Jalankan eksperimen dan buat ulang metrik, confusion matrix, analisis kesalahan, serta model final:
+
+```powershell
+python -m src.model_evaluation
+```
+
+Eksperimen membandingkan baseline *Dummy Majority*, Logistic Regression, dan Linear SVM.
+Pembagian data menggunakan *Stratified Group K-Fold* agar duplikat serta *near-duplicate*
+tidak tersebar lintas train/test. Artefak anonimisasi `nama1`, `nama2`, dst. dikeluarkan
+dan model dievaluasi dengan akurasi, Macro F1, Weighted F1, precision, serta recall.
+
+Hasil terverifikasi:
+
+| Model | Akurasi Holdout | Macro F1 Holdout | Macro F1 CV |
+|---|---:|---:|---:|
+| Dummy Majority | 0.5000 | 0.2222 | - |
+| Logistic Regression | 0.9430 | 0.9346 | 0.9377 ± 0.0261 |
+| Linear SVM | 0.9474 | 0.9386 | 0.9439 ± 0.0264 |
+
+**Linear SVM terpilih** karena memperoleh Macro F1 dan akurasi holdout tertinggi.
+Model final, metrik, confusion matrix, dan analisis kesalahan tersedia di:
+
+- `outputs/models/spamguard_model.joblib`
+- `outputs/metrics/model_comparison.csv`
+- `outputs/metrics/chosen_classification_report.csv`
+- `outputs/metrics/error_analysis.csv`
+- `outputs/figures/11_confusion_dummy.png`
+- `outputs/figures/12_confusion_chosen_model.png`
+- `outputs/reports/hasil_modeling.md`
