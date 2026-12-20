@@ -30,9 +30,9 @@ import argparse
 import json
 import re
 import unicodedata
+from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Sequence, Tuple
 
 import pandas as pd
 
@@ -42,13 +42,13 @@ import pandas as pd
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_KEY_NORM_PATH = PROJECT_ROOT / "data" / "reference" / "key_norm.csv"
 
-LABEL_NAMES: Dict[int, str] = {
+LABEL_NAMES: dict[int, str] = {
     0: "Normal",
     1: "Penipuan",
     2: "Promosi",
 }
 
-LABEL_TO_ID: Dict[str, int] = {
+LABEL_TO_ID: dict[str, int] = {
     "normal": 0,
     "penipuan": 1,
     "fraud": 1,
@@ -57,7 +57,7 @@ LABEL_TO_ID: Dict[str, int] = {
 }
 
 # Sentinel internal saat pembersihan tanda baca agar `tok_*` tidak terpecah
-_SENTINEL_TO_TOKEN: Dict[str, str] = {
+_SENTINEL_TO_TOKEN: dict[str, str] = {
     "zzzussdz": "tok_ussd",
     "zzzurlz": "tok_url",
     "zzzphonez": "tok_phone",
@@ -173,7 +173,7 @@ KEY_NORM_BLOCKLIST = frozenset(
 )
 
 # Override pemetaan agar singkatan penting SMS konsisten dan akurat
-CUSTOM_SMS_OVERRIDES: Dict[str, str] = {
+CUSTOM_SMS_OVERRIDES: dict[str, str] = {
     "discon": "diskon",
     "discond": "diskon",
     "disc": "diskon",
@@ -305,7 +305,7 @@ FRAUD_PATTERN_REGEX = re.compile(
 )
 
 # Pola kontekstual sebelum tanda baca dihapus
-CONTEXTUAL_PHRASE_PATTERNS: Tuple[Tuple[re.Pattern, str], ...] = (
+CONTEXTUAL_PHRASE_PATTERNS: tuple[tuple[re.Pattern, str], ...] = (
     (re.compile(r"\bplg(?:n)?\s*[/\s]+yth\b", re.IGNORECASE), " pelanggan yang terhormat "),
     (re.compile(r"\bpelanggan\s+yth\b", re.IGNORECASE), " pelanggan yang terhormat "),
     (re.compile(r"\bjkt\s+pst\b", re.IGNORECASE), " jakarta pusat "),
@@ -330,8 +330,8 @@ RP_PREFIX_REGEX = re.compile(r"\brp\.?\s*(?=\d)", re.IGNORECASE)
 def load_key_norm_dictionary(
     csv_path: Path | str = DEFAULT_KEY_NORM_PATH,
     blocklist: Iterable[str] = KEY_NORM_BLOCKLIST,
-    overrides: Optional[Dict[str, str]] = None,
-) -> Tuple[Dict[str, str], Dict[str, int]]:
+    overrides: dict[str, str] | None = None,
+) -> tuple[dict[str, str], dict[str, int]]:
     """
     Memuat dan mensanitasi kamus normalisasi `key_norm.csv`.
 
@@ -344,7 +344,7 @@ def load_key_norm_dictionary(
     path = Path(csv_path)
     df = pd.read_csv(path)
     blocked = {b.strip().lower() for b in blocklist}
-    mapping: Dict[str, str] = {}
+    mapping: dict[str, str] = {}
     sanitized_count = 0
     skipped_blocklist = 0
 
@@ -369,10 +369,10 @@ def load_key_norm_dictionary(
         mapping[k.lower().strip()] = v.lower().strip()
 
     stats = {
-        "raw_entries": int(len(df)),
+        "raw_entries": len(df),
         "sanitized_entries": int(sanitized_count),
         "blocked_entries": int(skipped_blocklist),
-        "final_entries": int(len(mapping)),
+        "final_entries": len(mapping),
     }
     return mapping, stats
 
@@ -399,9 +399,9 @@ class SMSPreprocessor:
     remove_stopwords: bool = True
     use_stemming: bool = False
     stopwords: frozenset[str] = SAFE_INDONESIAN_STOPWORDS
-    key_norm_map: Dict[str, str] = field(init=False)
-    key_norm_stats: Dict[str, int] = field(init=False)
-    _stemmer: Optional[object] = field(init=False, default=None)
+    key_norm_map: dict[str, str] = field(init=False)
+    key_norm_stats: dict[str, int] = field(init=False)
+    _stemmer: object | None = field(init=False, default=None)
 
     def __post_init__(self) -> None:
         self.key_norm_map, self.key_norm_stats = load_key_norm_dictionary(self.key_norm_path)
@@ -464,12 +464,12 @@ class SMSPreprocessor:
 
         return text
 
-    def normalize_tokens(self, tokens: Sequence[str]) -> List[str]:
+    def normalize_tokens(self, tokens: Sequence[str]) -> list[str]:
         """Menormalkan daftar token menggunakan kamus `key_norm.csv` tersanitasi."""
         if not self.apply_normalization:
             return list(tokens)
 
-        normalized: List[str] = []
+        normalized: list[str] = []
         for tok in tokens:
             if tok.startswith("tok_"):
                 normalized.append(tok)
@@ -481,7 +481,7 @@ class SMSPreprocessor:
                     normalized.append(clean_part)
         return normalized
 
-    def filter_stopwords(self, tokens: Sequence[str]) -> List[str]:
+    def filter_stopwords(self, tokens: Sequence[str]) -> list[str]:
         """Menghapus stopword konservatif sambil menjaga kata negasi dan entitas."""
         if not self.remove_stopwords:
             return list(tokens)
@@ -491,11 +491,11 @@ class SMSPreprocessor:
             if tok.startswith("tok_") or tok in NEGATION_WORDS or tok not in self.stopwords
         ]
 
-    def stem_tokens(self, tokens: Sequence[str]) -> List[str]:
+    def stem_tokens(self, tokens: Sequence[str]) -> list[str]:
         """Melakukan stemming opsional menggunakan Sastrawi (skip token entitas & angka)."""
         if not self.use_stemming or self._stemmer is None:
             return list(tokens)
-        result: List[str] = []
+        result: list[str] = []
         for tok in tokens:
             if tok.startswith("tok_") or tok.isdigit():
                 result.append(tok)
@@ -503,7 +503,7 @@ class SMSPreprocessor:
                 result.append(self._stemmer.stem(tok))
         return result
 
-    def tokenize(self, text: str) -> List[str]:
+    def tokenize(self, text: str) -> list[str]:
         """Memecah teks bersih menjadi daftar token."""
         return [t for t in text.split() if t]
 
@@ -539,7 +539,7 @@ class SMSPreprocessor:
             "tokens": tokens_final,
         }
 
-    def transform(self, texts: Iterable[str]) -> List[str]:
+    def transform(self, texts: Iterable[str]) -> list[str]:
         """Menjalankan preprocessing pada koleksi teks."""
         return [self.transform_single(t) for t in texts]
 
@@ -580,7 +580,7 @@ def preprocess_dataframe(
     df: pd.DataFrame,
     text_col: str = "teks",
     label_col: str = "label",
-    preprocessor: Optional[SMSPreprocessor] = None,
+    preprocessor: SMSPreprocessor | None = None,
 ) -> pd.DataFrame:
     """
     Menghasilkan DataFrame bersih siap serah terima dengan melestarikan kolom asli,
@@ -609,9 +609,9 @@ def preprocess_dataframe(
 def evaluate_preprocessing_quality(
     raw_df: pd.DataFrame,
     processed_df: pd.DataFrame,
-    reference_clean_df: Optional[pd.DataFrame] = None,
-    preprocessor: Optional[SMSPreprocessor] = None,
-) -> Dict[str, object]:
+    reference_clean_df: pd.DataFrame | None = None,
+    preprocessor: SMSPreprocessor | None = None,
+) -> dict[str, object]:
     """
     Mengevaluasi kualitas hasil preprocessing secara kuantitatif untuk audit Anggota 1.
     """
@@ -661,9 +661,9 @@ def evaluate_preprocessing_quality(
             if tok in prep.key_norm_map and prep.key_norm_map[tok] != tok:
                 norm_hits += 1
 
-    summary: Dict[str, object] = {
-        "row_count_raw": int(len(raw_df)),
-        "row_count_processed": int(len(processed_df)),
+    summary: dict[str, object] = {
+        "row_count_raw": len(raw_df),
+        "row_count_processed": len(processed_df),
         "row_count_consistent": row_count_consistent,
         "labels_exact_match": labels_exact_match,
         "unmapped_label_names": unmapped_label_names,
