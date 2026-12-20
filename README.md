@@ -138,12 +138,6 @@ npm run dev
 
 Buka [localhost:3000](http://127.0.0.1:3000). Jika port terpakai, periksa URL lokal yang ditampilkan Next.js. Variabel `SPAMGUARD_BACKEND_URL` dapat digunakan apabila FastAPI berjalan di alamat lain. Jalankan frontend dengan working directory `frontend` dan pertahankan struktur repo saat menjalankan build lokal.
 
-### Menyalakan aplikasi dengan satu klik di Windows
-
-Setelah dependensi backend dan frontend dipasang, jalankan `npm run build` sekali dari folder `frontend`. Klik dua kali `Jalankan-SpamGuard.cmd` dari root repo. Browser akan terbuka di [localhost:3002](http://127.0.0.1:3002) setelah web dan model siap. Jika startup gagal, lihat `.spamguard-local/startup.log`.
-
-Biarkan jendela terminal launcher terbuka untuk menjalankan frontend dan API di luar sesi Codex. Tekan **Ctrl+C** untuk berhenti. Jika port 3002 atau 8000 dipakai server SpamGuard yang sudah berjalan, buka tab server tersebut atau hentikan proses yang lama terlebih dahulu.
-
 ### Verifikasi
 
 ```powershell

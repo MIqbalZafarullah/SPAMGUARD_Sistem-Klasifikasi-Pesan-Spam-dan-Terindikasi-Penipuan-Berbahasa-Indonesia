@@ -12,3 +12,5 @@ __pycache__/
 .env
 .env.local
 /.spamguard-local/
+/Jalankan-SpamGuard.cmd
+/scripts/spamguard-local.mjs
