@@ -4,6 +4,12 @@ import { Nav } from "@/components/Nav";
 import "@fontsource-variable/inter";
 import "@fontsource-variable/space-grotesk";
 import "./globals.css";
+import "./styles/tokens.css";
+import "./styles/chrome.css";
+import "./styles/landing.css";
+import "./styles/explorer.css";
+import "./styles/analysis.css";
+import "./styles/responsive.css";
 
 export const metadata: Metadata = {
   title: { default: "SpamGuard | Analisis SMS", template: "%s | SpamGuard" },
