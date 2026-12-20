@@ -2,7 +2,7 @@
 
 import { ArrowRight, Check, LockKeyhole, ScanText, X } from "lucide-react";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { MAX_CHARACTERS, type Prediction } from "@/lib/api";
+import { MAX_CHARACTERS, PredictionRequestError, predictMessage, type Prediction } from "@/lib/api";
 import { PipelineVisualizer } from "./PipelineVisualizer";
 import { PredictionResult } from "./PredictionResult";
 
@@ -54,20 +54,14 @@ export function AnalyzeMessage() {
     setError("");
     setResult(null);
     try {
-      const response = await fetch("/api/predict", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text }),
-        signal: AbortSignal.any([controller.signal, AbortSignal.timeout(12_000)]),
-      });
-      const payload = await response.json();
+      const prediction = await predictMessage(text, controller.signal);
       if (active.current !== controller) return;
-      if (!response.ok) throw new Error(payload.message);
-      setResult(payload as Prediction);
+      setResult(prediction);
     } catch (failure) {
       if (active.current !== controller) return;
-      const message = failure instanceof Error && failure.name === "Error" && failure.message
-        ? failure.message : "Permintaan gagal atau melewati batas waktu. Coba lagi.";
+      const message = failure instanceof PredictionRequestError && failure.message
+        ? failure.message
+        : "Permintaan gagal atau melewati batas waktu. Coba lagi.";
       setError(message);
     } finally {
       if (active.current === controller) {
