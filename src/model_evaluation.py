@@ -8,17 +8,21 @@ import joblib
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from sklearn.base import clone
+from sklearn.base import BaseEstimator, clone
 from sklearn.compose import ColumnTransformer
 from sklearn.dummy import DummyClassifier
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import ConfusionMatrixDisplay, accuracy_score, classification_report, f1_score, precision_recall_fscore_support
+from sklearn.metrics import (
+    ConfusionMatrixDisplay,
+    accuracy_score,
+    f1_score,
+    precision_recall_fscore_support,
+)
 from sklearn.model_selection import GridSearchCV, StratifiedGroupKFold
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import LinearSVC
-
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA_PATH = ROOT / "data" / "processed" / "dataset_sms_spam_clean.csv"
@@ -65,7 +69,7 @@ def load_deduplicated_data() -> tuple[pd.DataFrame, np.ndarray]:
     return df, y
 
 
-def build_pipeline(estimator) -> Pipeline:
+def build_pipeline(estimator: BaseEstimator) -> Pipeline:
     preprocessor = ColumnTransformer(
         transformers=[
             ("word_tfidf", TfidfVectorizer(lowercase=True, ngram_range=(1, 2),
@@ -84,7 +88,7 @@ def holdout_split(y: np.ndarray, groups: np.ndarray) -> tuple[np.ndarray, np.nda
     return next(splitter.split(np.zeros(len(y)), y, groups=groups))
 
 
-def evaluate(y_true: np.ndarray, y_pred: np.ndarray) -> dict:
+def evaluate(y_true: np.ndarray, y_pred: np.ndarray) -> dict[str, object]:
     precision, recall, f1, support = precision_recall_fscore_support(
         y_true, y_pred, labels=[0, 1, 2], zero_division=0
     )
@@ -102,7 +106,7 @@ def evaluate(y_true: np.ndarray, y_pred: np.ndarray) -> dict:
     }
 
 
-def plot_confusion(y_true, y_pred, title, path):
+def plot_confusion(y_true: np.ndarray, y_pred: np.ndarray, title: str, path: Path) -> None:
     display = ConfusionMatrixDisplay.from_predictions(
         y_true, y_pred, labels=[0, 1, 2],
         display_labels=[LABEL_NAMES[i] for i in range(3)],
