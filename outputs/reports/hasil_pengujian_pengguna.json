@@ -1,0 +1,38 @@
+﻿{
+    "tested_at":  "2026-12-21T00:15:09+07:00",
+    "participants":  [
+                         {
+                             "id":  "SIM-01",
+                             "tasks_success":  [
+                                                   true,
+                                                   true,
+                                                   true,
+                                                   true
+                                               ],
+                             "first_example":  "Hadiah",
+                             "ease_scale_5":  5,
+                             "second_example":  "Penawaran",
+                             "duration_seconds":  3.58,
+                             "notes":  "Dapat menemukan Tentang \u0026 privasi; alur hasil jelas."
+                         },
+                         {
+                             "id":  "SIM-02",
+                             "tasks_success":  [
+                                                   true,
+                                                   true,
+                                                   true,
+                                                   true
+                                               ],
+                             "first_example":  "Percakapan",
+                             "ease_scale_5":  5,
+                             "second_example":  "Penawaran",
+                             "duration_seconds":  0.67,
+                             "notes":  "Dapat menemukan Tentang \u0026 privasi; alur hasil jelas."
+                         }
+                     ],
+    "validation":  {
+                       "longAlert":  true,
+                       "emptyDisabled":  true,
+                       "counterText":  "2.001 / 2.000"
+                   }
+}
