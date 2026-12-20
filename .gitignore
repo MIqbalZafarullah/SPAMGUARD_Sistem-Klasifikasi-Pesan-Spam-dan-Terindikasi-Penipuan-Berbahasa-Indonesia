@@ -1,0 +1,14 @@
+/.venv/
+/frontend/node_modules/
+/frontend/.next/
+/frontend/.next-production/
+/frontend/.next-release/
+/frontend/next-env.d.ts
+/frontend/*.tsbuildinfo
+/frontend/test-results/
+/frontend/playwright-report/
+__pycache__/
+*.py[cod]
+.env
+.env.local
+/.spamguard-local/

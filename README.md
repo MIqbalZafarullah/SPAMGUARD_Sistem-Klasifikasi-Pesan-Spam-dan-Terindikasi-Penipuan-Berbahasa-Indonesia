@@ -113,3 +113,48 @@ Model final, metrik, confusion matrix, dan analisis kesalahan tersedia di:
 - `outputs/figures/11_confusion_dummy.png`
 - `outputs/figures/12_confusion_chosen_model.png`
 - `outputs/reports/hasil_modeling.md`
+
+## Prototipe Web SpamGuard
+
+Beranda menampilkan plot 3D, galeri grafik dataset, performa model, cara kerja, dan privasi. Tombol **Analisis SMS** membuka `/analisis`, tempat formulir Next.js memanggil Linear SVM melalui FastAPI. Aplikasi dapat berjalan tanpa akun atau basis data.
+
+### Jalankan secara lokal
+
+Gunakan Python 3.12 atau 3.13 dan Node.js 20.9 atau lebih baru. Jalankan backend dari root repo pada terminal pertama.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+.\.venv\Scripts\python.exe -B -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+Di terminal kedua, jalankan frontend.
+
+```powershell
+Set-Location frontend
+npm ci
+npm run dev
+```
+
+Buka [localhost:3000](http://127.0.0.1:3000). Jika port terpakai, periksa URL lokal yang ditampilkan Next.js. Variabel `SPAMGUARD_BACKEND_URL` dapat digunakan apabila FastAPI berjalan di alamat lain. Jalankan frontend dengan working directory `frontend` dan pertahankan struktur repo saat menjalankan build lokal.
+
+### Menyalakan aplikasi dengan satu klik di Windows
+
+Setelah dependensi backend dan frontend dipasang, jalankan `npm run build` sekali dari folder `frontend`. Klik dua kali `Jalankan-SpamGuard.cmd` dari root repo. Browser akan terbuka di [localhost:3002](http://127.0.0.1:3002) setelah web dan model siap. Jika startup gagal, lihat `.spamguard-local/startup.log`.
+
+Biarkan jendela terminal launcher terbuka untuk menjalankan frontend dan API di luar sesi Codex. Tekan **Ctrl+C** untuk berhenti. Jika port 3002 atau 8000 dipakai server SpamGuard yang sudah berjalan, buka tab server tersebut atau hentikan proses yang lama terlebih dahulu.
+
+### Verifikasi
+
+```powershell
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests -v
+Set-Location frontend
+npm run lint
+npm run typecheck
+npm run build
+npm run test:e2e
+```
+
+Pengujian browser memakai Google Chrome dan memerlukan frontend serta backend yang aktif. Atur `SPAMGUARD_TEST_URL` untuk port frontend selain 3000. API menyediakan `GET /api/health` dan `POST /api/predict`.
+
+Baca [dokumentasi integrasi](docs/implementasi-web.md) dan [lembar evaluasi pengguna](docs/pengujian-pengguna.md) untuk arsitektur, metode penjelasan, skenario verifikasi, dan template revisi.
